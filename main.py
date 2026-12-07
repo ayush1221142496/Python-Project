@@ -1,20 +1,23 @@
-#pip install dash plotly pandas numpy
-#pip show dash
-#pip show plotly
+import os
+
+from dash import Dash, html
 
 
-from dash import Dash , html
+dash_app = Dash(__name__)
+dash_app.layout = html.Div(
+    [
+        html.H1("Welcome to python Dash"),
+        html.P("My first Interactive Dashboard"),
+        html.H2("Learning Dash Framework"),
+    ]
+)
 
-#create dashboard application
-app =Dash(__name__)
+# Vercel detects the WSGI application exported as `app` in main.py.
+app = dash_app.server
 
-#define dashboard layout
-app.layout = html.Div([
-    html.H1("Welcome to python Dash"),
-    html.P("My first Interactive Dashboard"),
-    html.H2("Learning Dash Framework")
-])
-
-#step 3 : Run application
 if __name__ == "__main__":
-    app.run(debug=True)
+    dash_app.run(
+        debug=False,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "8050")),
+    )
