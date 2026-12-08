@@ -1,18 +1,10 @@
+"""Vercel and local entry point for the Airbnb Data Analysis Dashboard."""
+
 import os
 
-from dash import Dash, html
+from app import app, dash_app
 
-dash_app = Dash(__name__)
-dash_app.layout = html.Div(
-    [
-        html.H1("Welcome to python Dash"),
-        html.P("My first Interactive Dashboard"),
-        html.H2("Learning Dash Framework"),
-    ]
-)
-
-# Expose the underlying Flask WSGI application as `app` for Vercel / Gunicorn.
-app = dash_app.server
+__all__ = ["app", "dash_app"]
 
 if __name__ == "__main__":
     dash_app.run(
